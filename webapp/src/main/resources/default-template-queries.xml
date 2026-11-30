@@ -26,6 +26,21 @@
     <constraint path="Study" editable="true" op="LOOKUP" value="2004-000012-13"/>
   </query>
 </template>
+<template name="Study_eligibility" title="Study --&gt; Eligibility" comment="">
+  <query name="Study_eligibility" model="genomic" view="Study.genderElig Study.iec Study.ageGroup Study.minAge Study.minAgeUnit Study.maxAge Study.maxAgeUnit Study.plannedEnrolment Study.actualEnrolment Study.primaryIdentifier" longDescription="">
+    <constraint path="Study" editable="true" op="LOOKUP" value="2021-000423-12"/>
+  </query>
+</template>
+<template name="Study_sample" title="Study --&gt; Samples" comment="">
+  <query name="Study_sample" model="genomic" view="Study.primaryIdentifier Study.type Study.status Study.ageGroup Study.biosamples.accessUrl Study.biosamples.materialTypes" longDescription="">
+    <constraint path="Study" editable="true" op="LOOKUP" value="2004-000193-31"/>
+  </query>
+</template>
+<template name="study_sharing" title="Study --&gt; Sharing intentions" comment="">
+  <query name="study_sharing" model="genomic" view="Study.primaryIdentifier Study.acronym Study.scientificTitle Study.planToShareIPD Study.dataSharingStatement" longDescription="">
+    <constraint path="Study" editable="true" op="LOOKUP" value="ISRCTN66541317"/>
+  </query>
+</template>
 </template-queries>
 <tags>
   <tag name="im:public" objectIdentifier="Gene_Protein" type="template">
@@ -37,6 +52,18 @@
   <tag name="im:public" objectIdentifier="Study_details" type="template">
   </tag>
   <tag name="im:aspect:Studies" objectIdentifier="Study_details" type="template">
+  </tag>
+  <tag name="im:public" objectIdentifier="Study_eligibility" type="template">
+  </tag>
+  <tag name="im:aspect:Studies" objectIdentifier="Study_eligibility" type="template">
+  </tag>
+  <tag name="im:public" objectIdentifier="Study_sample" type="template">
+  </tag>
+  <tag name="im:aspect:Studies" objectIdentifier="Study_sample" type="template">
+  </tag>
+  <tag name="im:public" objectIdentifier="study_sharing" type="template">
+  </tag>
+  <tag name="im:aspect:Studies" objectIdentifier="study_sharing" type="template">
   </tag>
     <tag name="im:frontpage" objectIdentifier="Gene_Protein" type="template">
   </tag>
