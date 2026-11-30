@@ -21,6 +21,11 @@
     <constraint path="Protein.organism.name" editable="true" description="Organism.name" op="=" value="Plasmodium falciparum 3D7"/>
   </query>
 </template>
+<template name="Study_details" title="Study --&gt; details" longDescription="" comment="">
+  <query name="Study_details" model="genomic" view="Study.primaryIdentifier Study.scientificTitle Study.acronym Study.status Study.type Study.startDate Study.ageGroup Study.genderElig Study.plannedEnrolment Study.actualEnrolment Study.interventionsDescription Study.primaryOutcome Study.secondaryOutcomes Study.iec Study.planToShareIPD" longDescription="">
+    <constraint path="Study" editable="true" op="LOOKUP" value="2004-000012-13"/>
+  </query>
+</template>
 </template-queries>
 <tags>
   <tag name="im:public" objectIdentifier="Gene_Protein" type="template">
@@ -28,6 +33,10 @@
   <tag name="im:public" objectIdentifier="Organism_Protein" type="template">
   </tag>
   <tag name="im:public" objectIdentifier="All_Proteins_In_Organism_To_Publications" type="template">
+  </tag>
+  <tag name="im:public" objectIdentifier="Study_details" type="template">
+  </tag>
+  <tag name="im:aspect:Studies" objectIdentifier="Study_details" type="template">
   </tag>
     <tag name="im:frontpage" objectIdentifier="Gene_Protein" type="template">
   </tag>
