@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project type="bio">
+  <!-- Global properties -->
   <property name="target.model" value="genomic"/>
   <property name="common.os.prefix" value="common"/>
   <property name="intermine.properties.file" value="mdrmine.properties"/>
   <property name="default.intermine.properties.file" location="../default.intermine.integrate.properties"/>
+  <property name="log.dir" value="./sources_logs"/>
+  <property name="countries.file.path" value="/home/ubuntu/data/countries/countryInfoCleaned.tsv"/>
+  <property name="countries.alt.names.file.path" value="/home/ubuntu/data/countries/20251020_countries_alt_names.csv"/>
 
   <sources>
     <!-- Don't put any version to a delimited source -->
@@ -19,45 +23,75 @@
     <source name="euctr" type="euctr" version="1.0.0">
       <property name="src.data.dir" location="/home/ubuntu/data/euctr"/>
       <property name="src.data.dir.includes" value="euctr_digest.xml"/>
-      <property name="countriesFP" value="/home/ubuntu/data/countries/countryInfoCleaned.tsv"/>
-      <property name="countriesAltNamesFP" value="/home/ubuntu/data/countries/20251020_countries_alt_names.csv"/>
-      <property name="logDir" value="./sources_logs"/>
+      <property name="dataset.description" value="All EUCTR studies aggregated from update files"/>
+      <property name="dataset.licence" value="https://www.clinicaltrialsregister.eu/disclaimer.html"/>
+      <property name="dataset.name" value="EUCTR 20261119"/>
+      <property name="dataset.url" value="https://www.clinicaltrialsregister.eu/ctr-search/search"/>
+      <property name="dataset.version" value=""/>
+      <property name="datasource.description" value="The EU Clinical Trials Register contains information on interventional clinical trials on medicines conducted in the European Union (EU), or the European Economic Area (EEA) which started after 1 May 2004. "/>
+      <property name="datasource.name" value="EUCTR"/>
+      <property name="datasource.url" value="https://www.clinicaltrialsregister.eu/ctr-search/search"/>
     </source>
     <source name="ctis" type="ctis" version="1.0.0">
       <property name="src.data.dir" location="/home/ubuntu/data/ctis"/>
       <property name="src.data.dir.includes" value="ctis.csv"/>
-      <property name="countriesFP" value="/home/ubuntu/data/countries/countryInfoCleaned.tsv"/>
-      <property name="countriesAltNamesFP" value="/home/ubuntu/data/countries/20251020_countries_alt_names.csv"/>
-      <property name="logDir" value="./sources_logs"/>
+      <property name="dataset.description" value="All CTIS studies data exported from the search results in CSV format (not containing all fields displyed when viewing an individual study)"/>
+      <property name="dataset.licence" value="https://www.ema.europa.eu/en/documents/other/revised-ctis-transparency-rules_en.pdf"/>
+      <property name="dataset.name" value="CTIS 20261130"/>
+      <property name="dataset.url" value="https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&amp;search={}"/>
+      <property name="dataset.version" value=""/>
+      <property name="datasource.description" value="CTIS is the online system for the regulatory submission, authorisation and supervision of clinical trials in the EU/EEA. CTIS acts as the single-entry portal in the EU/EEA for all trials on investigational medicinal products involving human subjects."/>
+      <property name="datasource.name" value="CTIS"/>
+      <property name="datasource.url" value="https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&amp;search={}"/>
     </source>
     <source name="who" type="who" version="1.0.0" dump="true">
       <property name="src.data.dir" location="/home/ubuntu/data/who"/>
       <property name="src.data.dir.includes" value="who.csv"/>
+      <property name="dataset.description" value="Paid institutional export of the full ICTRP dataset from WHO's SharePoint"/>
+      <property name="dataset.licence" value="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database"/>
+      <property name="dataset.name" value="ICTRP 20261109"/>
+      <property name="dataset.url" value="https://trialsearch.who.int/Default.aspx"/>
+      <property name="dataset.version" value=""/>
+      <property name="datasource.description" value="The main aim of the WHO ICTRP is to facilitate the prospective registration of the WHO Trial Registration Data Set on all clinical trials, and the public accessibility of that information. WHO's ICTRP aggregates data from various registries. The Data Providers of the ICTRP Search Portal currently are: Australian New Zealand Clinical Trials Registry (ANZCTR), Brazilian Clinical Trials Registry (ReBec), Chinese Clinical Trial Register (ChiCTR), Clinical Research Information Service (CRiS),  Republic of Korea, ClinicalTrials.gov, Clinical Trials Information System (CTIS),  European Medicines Agency, Clinical Trials Registry - India (CTRI), Cuban Public Registry of Clinical Trials (RPCEC), EU Clinical Trials Register (EU-CTR),  European Medicines Agency, German Clinical Trials Register (DRKS), Iranian Registry of Clinical Trials (IRCT), ISRCTN, International Traditional Medicine Clinical Trial Registry (ITMCTR), Japan Primary Registries Network (JPRN/jRCT), Lebanese Clinical Trials Registry (LBCTR), Overview of Medical Research in the Netherlands (OMON), Pan African Clinical Trial Registry (PACTR), Peruvian Clinical Trials Registry (REPEC), Sri Lanka Clinical Trials Registry (SLCTR), Thai Clinical Trials Register (TCTR)"/>
+      <property name="datasource.name" value="WHO (ICTRP)"/>
+      <property name="datasource.url" value="https://trialsearch.who.int/Default.aspx"/>
       <property name="headersFilePath" value="/home/ubuntu/data/who/ICTRP_headers.csv"/>
-      <property name="countriesFP" value="/home/ubuntu/data/countries/countryInfoCleaned.tsv"/>
-      <property name="countriesAltNamesFP" value="/home/ubuntu/data/countries/20251020_countries_alt_names.csv"/>
-      <property name="logDir" value="./sources_logs"/>
     </source>
     <source name="ctg" type="ctg" version="1.0.0" dump="true">
       <property name="src.data.dir" location="/home/ubuntu/data/ctg"/>
       <property name="src.data.dir.includes" value="ctg.json"/>
-      <property name="countriesFP" value="/home/ubuntu/data/countries/countryInfoCleaned.tsv"/>
-      <property name="countriesAltNamesFP" value="/home/ubuntu/data/countries/20251020_countries_alt_names.csv"/>
-      <property name="logDir" value="./sources_logs"/>
+      <property name="dataset.description" value="All ClinicalTrials.gov studies exported in JSON format from the search results page with all available fields"/>
+      <property name="dataset.licence" value="https://www.nlm.nih.gov/web_policies.html#copyright"/>
+      <property name="dataset.name" value="CTG 20261130"/>
+      <property name="dataset.url" value="https://clinicaltrials.gov/search"/>
+      <property name="dataset.version" value=""/>
+      <property name="datasource.description" value="ClinicalTrials.gov is a website and online database of clinical research studies and information about their results. Is it maintained by the US NIH"/>
+      <property name="datasource.name" value="CTG"/>
+      <property name="datasource.url" value="https://clinicaltrials.gov/search"/>
     </source>
     <source name="biolincc" type="biolincc" version="1.0.0">
       <property name="src.data.dir" location="/home/ubuntu/data/biolincc"/>
       <property name="src.data.dir.includes" value="biolincc.csv"/>
-      <property name="countriesFP" value="/home/ubuntu/data/countries/countryInfoCleaned.tsv"/>
-      <property name="countriesAltNamesFP" value="/home/ubuntu/data/countries/20251020_countries_alt_names.csv"/>
-      <property name="logDir" value="./sources_logs"/>
+      <property name="dataset.description" value="BioLINCC clinical studies and their associated Biosample and IPD datasets, exported from the search results page with all fields selected"/>
+      <property name="dataset.licence" value="https://www.nlm.nih.gov/web_policies.html#copyright"/>
+      <property name="dataset.name" value="BioLINCC Study Search 20261130"/>
+      <property name="dataset.url" value="https://biolincc.nhlbi.nih.gov/studies/"/>
+      <property name="dataset.version" value=""/>
+      <property name="datasource.description" value="The National Heart, Lung and Blood Institute (NHLBI) Biologic Specimen and Data Repository is the coming together of two entities: the NHLBI Biologic Specimen Repository (NHLBI Biorepository), managed by the NHLBI, Division of Blood Diseases and Resources (DBDR), Transfusion Medicine and Cellular Therapeutics Branch, and the NHLBI Data Repository, managed by the NHLBI, Division of Cardiovascular Sciences (DCVS), Epidemiology Branch. These two programs have always had a similar mission, namely to enhance and facilitate further research in cardiovascular, pulmonary and hematologic conditions by providing access to qualified investigators to stored biospecimen and data collections."/>
+      <property name="datasource.name" value="BioLINCC"/>
+      <property name="datasource.url" value="https://biolincc.nhlbi.nih.gov/studies/"/>
     </source>
     <source name="bbmri" type="bbmri" version="1.0.0">
       <property name="src.data.dir" location="/home/ubuntu/data/bbmri"/>
       <property name="src.data.dir.includes" value="cleaned.csv"/>
-      <property name="countriesFP" value="/home/ubuntu/data/countries/countryInfoCleaned.tsv"/>
-      <property name="countriesAltNamesFP" value="/home/ubuntu/data/countries/20251020_countries_alt_names.csv"/>
-      <property name="logDir" value="./sources_logs"/>
+      <property name="dataset.description" value="Manual mapping between ECRIN MDR studies and BBMRI Biosample collections"/>
+      <property name="dataset.licence" value=""/>
+      <property name="dataset.name" value="BBMRI Biosamples Manual mapping 20230903"/>
+      <property name="dataset.url" value=""/>
+      <property name="dataset.version" value=""/>
+      <property name="datasource.description" value="BBMRI-ERIC is the European research infrastructure (RI) for biobanking and biomolecular resources"/>
+      <property name="datasource.name" value="BBMRI"/>
+      <property name="datasource.url" value=""/>
     </source>
     <source name="update-publications" type="update-publications">
       <!-- this source finds the publication ids (pubmed ids) in the
