@@ -64,7 +64,7 @@
       <property name="dataset.licence" value="https://www.nlm.nih.gov/web_policies.html#copyright"/>
       <property name="dataset.name" value="CTG 20261130"/>
       <property name="dataset.url" value="https://clinicaltrials.gov/search"/>
-      <property name="dataset.version" value="v1"/>
+      <property name="dataset.version" value=""/>
       <property name="datasource.description" value="ClinicalTrials.gov is a website and online database of clinical research studies and information about their results. Is it maintained by the US NIH"/>
       <property name="datasource.name" value="CTG"/>
       <property name="datasource.url" value="https://clinicaltrials.gov/search"/>
