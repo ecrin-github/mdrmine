@@ -88,10 +88,14 @@ terms already fine marked with dcat
                reverse-reference="study"/>
     <collection name="individualParticipantData" referenced-type="IndividualParticipantData" reverse-reference="study"/>
     <!-- Many-to-many -->
+    <!-- Note: a study can have multiple sponsors (EU 536/2014 Article 71)-->
+    <collection name="sponsors" referenced-type="Organisation" reverse-reference="sponsoredStudies"/>
+    <collection name="studyFunders" referenced-type="Organisation" reverse-reference="fundedStudies"/>
+    <collection name="collaboratingOrganisations" referenced-type="Organisation" reverse-reference="collaboratedStudies"/>
+    <collection name="organisations" referenced-type="Organisation" reverse-reference="studies"/>
     <collection name="biosamples" referenced-type="Biosample" reverse-reference="studies"/>
     <collection name="studyConditions" referenced-type="StudyCondition" reverse-reference="studies"/>
     <collection name="interventions" referenced-type="Intervention" reverse-reference="studies"/>
-    <collection name="organisations" referenced-type="Organisation" reverse-reference="studies"/>
     <collection name="people" referenced-type="Person" reverse-reference="studies"/>
     <collection name="dataSets" referenced-type="DataSet" reverse-reference="studies"/>
     <collection name="dataSources" referenced-type="DataSource" reverse-reference="studies"/>
@@ -225,13 +229,15 @@ terms already fine marked with dcat
   </class>
 
   <class name="Organisation" is-interface="true">
-    <attribute name="contribType" type="java.lang.String"/>
     <attribute name="type" type="java.lang.String"/>
     <attribute name="name" type="java.lang.String"/>
     <attribute name="ror" type="java.lang.String"/>
-    <collection name="studies" referenced-type="Study" reverse-reference="organisations"/>
     <collection name="objects" referenced-type="StudyObject" reverse-reference="managingOrg"/>
     <collection name="people" referenced-type="Person" reverse-reference="affiliations"/>
+    <collection name="studies" referenced-type="Study" reverse-reference="organisations"/>
+    <collection name="sponsoredStudies" referenced-type="Study" reverse-reference="sponsors"/>
+    <collection name="fundedStudies" referenced-type="Study" reverse-reference="studyFunders"/>
+    <collection name="collaboratedStudies" referenced-type="Study" reverse-reference="collaboratingOrganisations"/>
   </class>
 
   <class name="Relationship" is-interface="true">
