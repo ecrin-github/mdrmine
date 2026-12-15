@@ -6,6 +6,7 @@
   <property name="intermine.properties.file" value="mdrmine.properties"/>
   <property name="default.intermine.properties.file" location="../default.intermine.integrate.properties"/>
   <property name="log.dir" value="./sources_logs"/>
+  <property name="ror.file.path" value="/home/ubuntu/data/ror/v2.15-2026-10-20-ror-data.csv"/>
   <property name="countries.file.path" value="/home/ubuntu/data/countries/countryInfoCleaned.tsv"/>
   <property name="countries.alt.names.file.path" value="/home/ubuntu/data/countries/20251020_countries_alt_names.csv"/>
 
